@@ -58,6 +58,7 @@ return {
 ```lua
 require("noctalia").setup({
   palette_path = nil, -- defaults to ~/.config/noctalia/colors.json
+  auto_reload = false,
   transparent = false,
   dim_inactive = false,
   terminal_colors = true,
@@ -69,6 +70,10 @@ require("noctalia").setup({
   },
 })
 ```
+
+Set `auto_reload = true` to automatically reload the colorscheme when the
+palette file changes. The watcher only starts when the configured palette file
+exists, so users without Noctalia's generated palette keep this disabled.
 
 ## Commands
 

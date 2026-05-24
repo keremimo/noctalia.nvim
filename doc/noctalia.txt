@@ -39,6 +39,7 @@ OPTIONS                                                *noctalia-options*
 >
   require("noctalia").setup({
     palette_path = nil,
+    auto_reload = false,
     transparent = false,
     dim_inactive = false,
     terminal_colors = true,
@@ -54,6 +55,10 @@ OPTIONS                                                *noctalia-options*
 If `palette_path` is nil, noctalia.nvim checks
 `$XDG_CONFIG_HOME/noctalia/colors.json`, then falls back to the bundled
 Noctalia palette if the file is unavailable.
+
+Set `auto_reload` to true to automatically reload the colorscheme when the
+palette file changes. The watcher only starts when the configured palette file
+exists, so users without Noctalia's generated palette keep this disabled.
 
 ==============================================================================
 COMMANDS                                              *noctalia-commands*

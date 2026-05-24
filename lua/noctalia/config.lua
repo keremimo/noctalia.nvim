@@ -2,6 +2,7 @@ local M = {}
 
 M.defaults = {
   palette_path = nil,
+  auto_reload = false,
   transparent = false,
   dim_inactive = false,
   terminal_colors = true,
