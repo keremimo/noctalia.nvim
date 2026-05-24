@@ -1,0 +1,81 @@
+*noctalia.nvim*       A Neovim colorscheme sourced from Noctalia
+
+==============================================================================
+CONTENTS                                               *noctalia-contents*
+
+1. Setup                                             |noctalia-setup|
+2. Options                                           |noctalia-options|
+3. Commands                                          |noctalia-commands|
+4. Lualine                                           |noctalia-lualine|
+
+==============================================================================
+SETUP                                                    *noctalia-setup*
+
+noctalia.nvim reads Noctalia's generated palette from:
+>
+  ~/.config/noctalia/colors.json
+<
+
+With lazy.nvim:
+>
+  {
+    "keremimo/noctalia.nvim",
+    main = "noctalia",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      palette_path = vim.fn.expand("~/.config/noctalia/colors.json"),
+    },
+    config = function(_, opts)
+      require("noctalia").setup(opts)
+      vim.cmd.colorscheme("noctalia")
+    end,
+  }
+<
+
+==============================================================================
+OPTIONS                                                *noctalia-options*
+
+>
+  require("noctalia").setup({
+    palette_path = nil,
+    transparent = false,
+    dim_inactive = false,
+    terminal_colors = true,
+    styles = {
+      comments = { italic = true },
+      keywords = {},
+      functions = {},
+      variables = {},
+    },
+  })
+<
+
+If `palette_path` is nil, noctalia.nvim checks
+`$XDG_CONFIG_HOME/noctalia/colors.json`, then falls back to the bundled
+Noctalia palette if the file is unavailable.
+
+==============================================================================
+COMMANDS                                              *noctalia-commands*
+
+                                                        *:NoctaliaReload*
+:NoctaliaReload
+    Reload the colorscheme from the Noctalia palette file.
+
+                                                        *:NoctaliaPalette*
+:NoctaliaPalette
+    Print whether the active palette came from Noctalia or the fallback.
+
+==============================================================================
+LUALINE                                                *noctalia-lualine*
+
+>
+  require("lualine").setup({
+    options = {
+      theme = "noctalia",
+    },
+  })
+<
+
+==============================================================================
+vim:tw=78:ts=8:noet:ft=help:norl:
